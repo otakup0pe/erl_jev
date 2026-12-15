@@ -1,0 +1,9 @@
+---
+services:
+  test:
+    volumes:
+      - locked_checkouts:/app/_checkouts:ro
+      - ./rebar.lock:/app/rebar.lock:ro
+
+volumes:
+  locked_checkouts:

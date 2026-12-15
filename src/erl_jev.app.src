@@ -1,0 +1,19 @@
+{application, erl_jev, [
+    {description, "Erlang client for TypeSafe System One"},
+    {vsn, "0.0.0"},
+    {licenses, ["Apache-2.0"]},
+    {links, [{"GitHub", "https://github.com/otakup0pe/erl_jev"}]},
+    {modules, []},
+    {registered, [erl_jev_sup, erl_jev_client]},
+    {mod, {erl_jev_app, []}},
+    {applications, [kernel, stdlib, ssl, inets, gun, telemetry]},
+    {env, [
+        {base_url, <<"https://api.typesafe.ai">>},
+        {model, <<"jev-1.13.0">>},
+        {key_provider, {os, getenv, ["TYPESAFE_API_KEY"]}},
+        {call_timeout, 10000},
+        {max_in_flight, 8},
+        {max_attempts, 2},
+        {retry_base_ms, 100}
+    ]}
+]}.

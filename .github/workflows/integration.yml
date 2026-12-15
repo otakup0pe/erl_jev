@@ -1,0 +1,29 @@
+---
+name: Integration
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # 4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify the test image's rebar3 pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: make lint-rebar3-attestation
+      - name: Run live TypeSafe tests
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: |
+          if [ -z "$TYPESAFE_API_KEY" ]; then
+            echo "Set TYPESAFE_API_KEY to run the live suite." >&2
+            exit 1
+          fi
+          make test-live
